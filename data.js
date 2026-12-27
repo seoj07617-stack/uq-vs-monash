@@ -73,6 +73,51 @@ window.UQ_MONASH_DATA = {
       }
     },
     {
+      id: 'major_showdown',
+      title: '专业对照 · Monash BA (A2000) vs UQ 传媒 major',
+      cat: 'MAJOR SHOWDOWN',
+      a: {
+        head: 'UQ · BA 下的 Journalism & Mass Communication major',
+        val: '16 门专业链 · 大一定课 · 新闻实务线完整',
+        desc: 'UQ BA 共 24 门课，JOURMC major 占 16 门：大一 JOUR1112 新闻实务起步，中段调查报道、国际新闻、传播法律伦理，大三毕业作品集 JOUR3401 和 JOUR3801 媒体实习课收尾——一条从采写训练到作品集落地的完整新闻线，方向从第一天就清晰，不用纠结换轨。'
+      },
+      b: {
+        head: 'Monash · BA (A2000) 自选 Journalism major',
+        val: '8 门 major + 8 门作品集课 + 8 门全自由',
+        desc: 'A2000 共 24 门课：8 门 Journalism major（gateway 进门课到 capstone 毕业项目）+ 24 分职业作品集课 Career Focus + 8 门全自由选修（可凑第二 major）。大一先试 4 个领域、大二才定方向，灵活性拉满；另想更实操可看传媒专科学位 A2002（Journalism/Media/PR/Screen 四方向 + Media Lab 实训）。'
+      }
+    },
+    {
+      id: 'uq_reform',
+      title: 'UQ 课改情报 · 2027 课程考核真相',
+      cat: 'CURRICULUM INTEL',
+      a: {
+        head: 'UQ · JOUR1112 已改名 News Practice',
+        val: '期中手写导语 20%（60 分钟禁 AI）',
+        desc: '大一核心课 JOUR1112 现名 News Practice：期中手写新闻导语考 20%、选题 pitch 占 30%（信源必须是真人，家人朋友不算数）、多媒体终稿占 50%（500-650 字 + 2 图 + 30-45 秒视频）。国际新闻 JOUR2221 更狠——期末闭卷占 60%，全 major 最考试型的一门。选课前以 mySI-net 当年 program rules 为准。'
+      },
+      b: {
+        head: 'Monash · 换课自由但单课考核要自查',
+        val: 'Major 大二可换 · 逐门查 handbook',
+        desc: 'Monash BA 大二前换 major 几乎无痛，第一年通用序列打底；但单门课的期末占比、hurdle 门槛逐门不同，坊间“水课传说”换年份换老师就失效——无论选哪边，动手前都去当年 handbook / Course Profile 查 Assessment 表，别赌。'
+      }
+    },
+    {
+      id: 'fees_2027',
+      title: '学费实锤 2027 · 两校几乎打平',
+      cat: 'TUITION VERIFIED',
+      a: {
+        head: 'UQ BA · 官网 2027 入学挂牌价',
+        val: 'A$48,080 / 年（三年约 A$144,240）',
+        desc: 'UQ 官网 2027 国际生 BA 标价 A$48,080/年（16 units），2027 年 2 月 22 日 S1 开学。原以为布村学费便宜？实锤：与 Monash 只差约 A$740/年，学费维度基本打平。'
+      },
+      b: {
+        head: 'Monash BA · 官方 2027 国际生价',
+        val: 'A$47,340 / 年（三年约 A$142,020）',
+        desc: 'Monash 2027 国际本科指南 BA 标价 A$47,340/年（48 credit points），Clayton/Caulfield 双校区 2 月、7 月两季入学。三年总学费只比 UQ 省 A$2,220（约 1 万人民币）——真正拉开差距的是房租和交通——见下方计算器，布村三年约省 5-8 万人民币。'
+      }
+    },
+    {
       id: 'transit_cost',
       title: '公共交通暴击 & 日常生活账单',
       cat: 'COST & 50¢ TRANSIT',
@@ -155,7 +200,7 @@ window.UQ_MONASH_DATA = {
       biz:  { label: '商科 / 金融 / 管理', tuitionA: 53800, tuitionB: 56500 },
       eng:  { label: '工程 / 计算机 / 数据科学', tuitionA: 54500, tuitionB: 57200 },
       sci:  { label: '生物 / 理学 / 药学健康', tuitionA: 52600, tuitionB: 55800 },
-      arts: { label: '传媒 / 教育 / 人文社科', tuitionA: 45200, tuitionB: 47800 }
+      arts: { label: '传媒 / 教育 / 人文社科（2027 官方价）', tuitionA: 48080, tuitionB: 47340 }
     },
     lifestyles: {
       frugal:  { label: '精打细算（合租单间 + 自己做饭为主）', rentWkA: 295, rentWkB: 340, foodMoA: 650, foodMoB: 700 },
