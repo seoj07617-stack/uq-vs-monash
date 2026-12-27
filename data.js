@@ -114,7 +114,7 @@ window.UQ_MONASH_DATA = {
       b: {
         head: 'Monash BA · 官方 2027 国际生价',
         val: 'A$47,340 / 年（三年约 A$142,020）',
-        desc: 'Monash 2027 国际本科指南 BA 标价 A$47,340/年（48 credit points），Clayton/Caulfield 双校区 2 月、7 月两季入学。三年总学费只比 UQ 省 A$2,220（约 1 万人民币）——真正拉开差距的是房租和交通——见下方计算器，布村三年约省 5-8 万人民币。'
+        desc: 'Monash 2027 国际本科指南 BA 标价 A$47,340/年（48 credit points），Clayton/Caulfield 双校区 2 月、7 月两季入学。三年总学费只比 UQ 省 A$2,220（约 1 万人民币）——真正拉开差距的是房租和交通——见下方计算器，布村三年约省 5-8 万人民币。注意专业档位：Commerce A$59,140 / Engineering A$63,040 / Science A$60,040，UQ 同档为 56,800 / 60,952 / 56,800——除传媒外 Monash 反而更贵。'
       }
     },
     {
@@ -128,7 +128,7 @@ window.UQ_MONASH_DATA = {
       },
       b: {
         head: '墨尔本 Myki 通勤 & 大都市账单',
-        val: 'Myki 每日封顶约 A$10.6（CBD 免费电车区）',
+        val: 'Myki 每日封顶约 A$11（CBD 免费电车区）',
         desc: '住 Clayton 或 Caulfield 往返市区需刷 Myki，一年交通费比布村多花约 A$1,600–2,200；但墨尔本中餐馆、亚超极度密集，促销选择多。'
       }
     },
@@ -197,9 +197,9 @@ window.UQ_MONASH_DATA = {
   /* Budget Model for Interactive Cost Calculator (AUD per year estimates 2026-2027) */
   budgetModel: {
     faculties: {
-      biz:  { label: '商科 / 金融 / 管理', tuitionA: 53800, tuitionB: 56500 },
-      eng:  { label: '工程 / 计算机 / 数据科学', tuitionA: 54500, tuitionB: 57200 },
-      sci:  { label: '生物 / 理学 / 药学健康', tuitionA: 52600, tuitionB: 55800 },
+      biz:  { label: '商科 / 金融 / 管理（2027 官方实锤）', tuitionA: 56800, tuitionB: 59140 },
+      eng:  { label: '工程 / 计算机 / 数据科学（2027 官方实锤）', tuitionA: 60952, tuitionB: 63040 },
+      sci:  { label: '生物 / 理学 / 药学健康（2027 官方实锤）', tuitionA: 56800, tuitionB: 60040 },
       arts: { label: '传媒 / 教育 / 人文社科（2027 官方价）', tuitionA: 48080, tuitionB: 47340 }
     },
     lifestyles: {
@@ -327,7 +327,7 @@ window.UQ_MONASH_DATA = {
     b: [
       { id: 'mon1', title: '墨尔本妖风阴雨 + 漫长湿冷冬季', desc: '上午短袖下午羽绒服不是段子；6–8 月五点天黑且连绵阴雨，日照不足真的容易触发季节性 EMO。' },
       { id: 'mon2', title: 'Clayton 主校区“村里修仙”距离市区远', desc: '如果专业在 Clayton，周边以居民区和工业园为主，进城吃喝玩乐单程往往要折腾 40–50 分钟。' },
-      { id: 'mon3', title: '传说级学业高压与 Final Hurdle 警告', desc: '平时大作业与小组Pre连轴转，部分硬核科目期末设有严格及格线，挂一科重修费就是三万多人民币。' },
+      { id: 'mon3', title: '传说级学业高压与 Final Hurdle 警告', desc: '平时大作业与小组Pre连轴转，部分硬核科目期末设有严格及格线，挂一科重修费就是近 3 万人民币起步。' },
       { id: 'mon4', title: '交通与租房账单实打实更肉疼', desc: '没有 50c 公交福利，Myki 卡每月固定放血，热门地段租房抢房激烈且溢价明显。' },
       { id: 'mon5', title: '中国留学生密度极高，同质化内卷', desc: '热门商科/IT大课满眼同胞，如果不主动破圈很容易全程说中文，本地找工也要和海量同校大神内卷。' }
     ]
