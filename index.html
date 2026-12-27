@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>昆士兰大学 UQ vs 莫纳什大学 Monash · 南半球双校终极抉择实验室</title>
+  <meta name="description" content="专为澳洲八大昆士兰大学 (UQ) 与莫纳什大学 (Monash) 打造的八维深度决策系统：集成 QS 2027 真实对比、留学总账单精算、双城 24h 穿越、拒信惊魂测谎、劝退压力测试与专属录取登机牌。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='32' height='64' fill='%2351247A'/%3E%3Crect x='32' width='32' height='64' fill='%23005AA9'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%2316181D' stroke='%23FAF6EE' stroke-width='2.5'/%3E%3Ctext x='32' y='36' text-anchor='middle' fill='%23FAF6EE' font-family='monospace' font-size='11' font-weight='800'%3EVS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast-wrap" class="toast-wrap" role="status" aria-live="polite">
+    <div id="toast-msg" class="toast-pill">已更新</div>
+  </div>
+
+  <div class="shell">
+    <!-- ================= 1. HERO DUEL HEADER ================= -->
+    <header class="hero-board">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">SOUTHERN CROSS OFFER ATELIER · 2026–2027 EDITION</div>
+          <h1 class="hero-title">昆士兰大学 vs 莫纳什大学 · 终极抉择实验室</h1>
+          <p class="hero-sub">
+            一边是布里斯班 280 天暖阳、蓝花楹砂岩半岛与 50 美分轮渡；一边是墨尔本 QS #31 王牌冲榜、咖啡文艺大都会与密集名企磁场。用 1 舱硬核情报 + 7 局深度博弈，测出你真正该签下的那封 CoE。
+          </p>
+        </div>
+        <button id="btn-sound" type="button" class="sound-btn" aria-label="切换交互音效">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-lbl">微音效：开</span>
+        </button>
+      </div>
+
+      <!-- Twin School Arena (Editable) -->
+      <div class="duel-strip">
+        <div class="camp-card camp-a">
+          <div class="crest" aria-hidden="true">UQ</div>
+          <div class="camp-meta">
+            <label for="inp-uni-a" class="camp-tag">
+              <span>OFFER A · BRISBANE</span>
+              <span>·</span>
+              <span>砂岩六校元老</span>
+            </label>
+            <input id="inp-uni-a" class="camp-inp" type="text" value="昆士兰大学 UQ" maxlength="20" aria-label="选项 A 大学名称" />
+            <div class="camp-facts">
+              <span>🏆 QS 2027 <strong>#=40</strong></span>
+              <span>☀️ 年均 280+ 晴天</span>
+              <span>⛴️ 全州永久 <strong>50¢</strong> 公交轮渡</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-medallion" aria-hidden="true">VS</div>
+
+        <div class="camp-card camp-b">
+          <div class="crest" aria-hidden="true">MN</div>
+          <div class="camp-meta">
+            <label for="inp-uni-b" class="camp-tag">
+              <span>OFFER B · MELBOURNE</span>
+              <span>·</span>
+              <span>全澳最大八大</span>
+            </label>
+            <input id="inp-uni-b" class="camp-inp" type="text" value="莫纳什大学 Monash" maxlength="20" aria-label="选项 B 大学名称" />
+            <div class="camp-facts">
+              <span>🚀 QS 2027 <strong>#31</strong></span>
+              <span>☕ 全球咖啡文艺之都</span>
+              <span>💼 药学全球顶尖 · 商工强悍</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-Click Persona Presets -->
+      <div class="preset-bar">
+        <span class="preset-lbl">一键代入你的决策人设（自动校准理性权重）：</span>
+        <div id="persona-chips" style="display:flex;flex-wrap:wrap;gap:7px;"></div>
+      </div>
+    </header>
+
+    <!-- ================= 2. STICKY TUG-OF-WAR SCOREBOARD ================= -->
+    <section class="sticky-hud" aria-label="七局四胜实时拔河记分板">
+      <div class="hud-row">
+        <div class="hud-left">
+          <div class="hud-scores">
+            <div class="score-side side-a">
+              <span class="uni-a-txt">昆士兰大学 UQ</span>
+              <span id="hud-score-a" class="score-num">0</span>
+            </div>
+            <span id="hud-progress-txt" style="font-size:11.5px;font-weight:700;color:var(--ink-3);">
+              七局四胜制 · 已锁定 0 / 7 局
+            </span>
+            <div class="score-side side-b">
+              <span id="hud-score-b" class="score-num">0</span>
+              <span class="uni-b-txt">莫纳什大学 Monash</span>
+            </div>
+          </div>
+
+          <div class="tug-track" aria-hidden="true">
+            <div id="tug-bar-a" class="tug-a" style="width:0%"></div>
+            <div id="tug-bar-n" class="tug-neutral" style="width:100%"></div>
+            <div id="tug-bar-b" class="tug-b" style="width:0%"></div>
+          </div>
+
+          <div id="hud-pills" class="hud-pills"></div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-reset-all" type="button" class="btn btn-ghost">全部重置</button>
+          <button id="btn-open-verdict" type="button" class="btn btn-gold" disabled>
+            签发终极录取决断书
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 8-STAGE NAVIGATION RAIL ================= -->
+    <nav class="stage-nav" aria-label="八维决策关卡导航">
+      <div id="stage-tabs" class="stage-tabs" role="tablist"></div>
+    </nav>
+
+    <!-- ================= 4. MAIN WORKSPACE ================= -->
+    <main class="workspace">
+
+      <!-- ======================================================== -->
+      <!-- STAGE 00: 双校硬核情报舱 & 留学总账单精算器               -->
+      <!-- ======================================================== -->
+      <section id="panel-dossier" class="panel active" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">STAGE 00 · VERIFIED INTELLIGENCE & ROI CALCULATOR</div>
+            <h2>双校硬核情报舱 · 真实底牌 & 留学总账单</h2>
+            <p>
+              拒绝中介套话！以下汇总 2026–2027 最新 QS 排名、昆州永久 50 美分公交法案、485 工签真相与校园体感。<strong>点击每张卡片里更戳中你的那一侧</strong>，顺便测试你的直觉初印象，并可直接一键同步至下一关打分矩阵。
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="intel-tally-chip" class="status-chip">情报心动比：0 : 0</span>
+            <button id="btn-sync-intel-to-matrix" type="button" class="btn btn-ghost" style="padding:7px 13px;font-size:12px;">
+              将心动倾向同步至理性矩阵
+            </button>
+          </div>
+        </div>
+
+        <div id="intel-grid" class="intel-grid"></div>
+
+        <!-- Interactive Total Study Cost & 50c Transit Savings Simulator -->
+        <div class="budget-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <span class="mod-kicker" style="margin-bottom:2px;display:block;">TUITION + LIVING + 50¢ TRANSIT SIMULATOR</span>
+              <h3 style="font-family:var(--serif);font-size:18px;font-weight:700;">布村 vs 墨村 · 留学全程总账单精算器</h3>
+            </div>
+            <span id="fx-display" class="mini-pill">当前测算汇率：1 AUD ≈ 4.75 CNY</span>
+          </div>
+
+          <div class="budget-controls">
+            <div>
+              <label for="sel-years" class="fld-lbl">学制时长（本 / 硕）</label>
+              <select id="sel-years" class="sel-inp">
+                <option value="1.5">1.5 年制硕士</option>
+                <option value="2" selected>2 年制标准硕士</option>
+                <option value="3">3 年制本科</option>
+                <option value="4">4 年制荣誉本科</option>
+              </select>
+            </div>
+            <div>
+              <label for="sel-faculty" class="fld-lbl">就读学科大类</label>
+              <select id="sel-faculty" class="sel-inp">
+                <option value="biz" selected>商科 / 金融 / 管理</option>
+                <option value="eng">工程 / 计算机 / 数据科学</option>
+                <option value="sci">生物 / 理学 / 药学健康</option>
+                <option value="arts">传媒 / 教育 / 人文社科</option>
+              </select>
+            </div>
+            <div>
+              <label for="sel-life" class="fld-lbl">住宿与消费档位</label>
+              <select id="sel-life" class="sel-inp">
+                <option value="frugal">精打细算（合租 + 常做饭）</option>
+                <option value="standard" selected>舒适均衡（品质合租 + 周末探店）</option>
+                <option value="cozy">独立 Studio（单人公寓 + 常外食）</option>
+              </select>
+            </div>
+            <div>
+              <label for="rng-fx" class="fld-lbl">澳元兑人民币汇率 (<span id="lbl-fx" class="num">4.75</span>)</label>
+              <div style="display:flex;align-items:center;height:38px;padding:0 4px;">
+                <input id="rng-fx" type="range" class="rng-w" min="4.30" max="5.20" step="0.05" value="4.75" />
+              </div>
+            </div>
+          </div>
+
+          <div id="budget-out" class="budget-out"></div>
+        </div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">情报舱不计入胜负局数，看完底牌后正式进入第 01 局理性雷达博弈。</span>
+          <div class="mod-foot-btns">
+            <button type="button" class="btn btn-ink" data-goto="rational">进入第 01 局：理性雷达矩阵 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- STAGE 01: 精密加权矩阵 & 八维对抗雷达图                    -->
+      <!-- ======================================================== -->
+      <section id="panel-rational" class="panel" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">ROUND 01 / 07 · WEIGHTED MULTI-CRITERIA & SVG RADAR</div>
+            <h2>理性筛选 · 八维精密加权雷达矩阵</h2>
+            <p>
+              大脑同时权衡超过 5 个维度时极易被“最近刷到的一篇帖子”带偏。拖动下方权重（1–5 级）与两校表现（1–10 分），或自由增删你的私人考量（如：男朋友/闺蜜在哪、冲浪刚需、特定导师），右侧雷达图将实时演算百分制胜负。
+            </p>
+          </div>
+          <span id="status-rational" class="status-chip">第 01 局：待锁定</span>
+        </div>
+
+        <div class="matrix-layout">
+          <div>
+            <div class="add-crit-row">
+              <input id="inp-new-crit" class="txt-inp" type="text" maxlength="20" placeholder="新增私人考量维度（如：药学专业统治力、冲浪海滩距离、亲友照应）..." />
+              <button id="btn-add-crit" type="button" class="btn btn-ink">+ 添加维度</button>
+            </div>
+            <div id="crit-list" class="crit-list"></div>
+          </div>
+
+          <div class="radar-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:14px;">百分制加权总评 & 对抗雷达</strong>
+              <span id="rational-lead-pill" class="mini-pill">势均力敌</span>
+            </div>
+
+            <div class="big-duel-scores">
+              <div class="bds-box a">
+                <span class="uni-a-txt" style="font-size:12px;font-weight:700;color:var(--uq);">昆士兰大学 UQ</span>
+                <div id="rat-score-a" class="b-val">0.0</div>
+                <small style="font-size:10.5px;color:var(--ink-3);">加权百分制</small>
+              </div>
+              <div class="bds-box b">
+                <span class="uni-b-txt" style="font-size:12px;font-weight:700;color:var(--mon);">莫纳什大学 Monash</span>
+                <div id="rat-score-b" class="b-val">0.0</div>
+                <small style="font-size:10.5px;color:var(--ink-3);">加权百分制</small>
+              </div>
+            </div>
+
+            <div class="radar-svg-wrap">
+              <svg id="radar-svg" viewBox="0 0 330 250" width="100%" height="236" aria-label="双校多维能力雷达图"></svg>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:6px;">
+                <span style="color:var(--uq);">← UQ 净胜贡献</span>
+                <span>单维加权差值</span>
+                <span style="color:var(--mon);">Monash 净胜贡献 →</span>
+              </div>
+              <div id="diff-bars" class="diff-bars"></div>
+            </div>
+
+            <div id="rational-summary" style="font-size:12.4px;color:var(--ink-2);background:#FFFFFF;padding:11px 13px;border-radius:11px;border:1px solid var(--hair);line-height:1.6;"></div>
+          </div>
+        </div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">调整完符合你真实情况的权重与打分后，点击锁定第 01 局结果。</span>
+          <div class="mod-foot-btns">
+            <button id="btn-lock-rational" type="button" class="btn btn-uq">锁定第 01 局理性胜出者</button>
+            <button type="button" class="btn btn-ghost" data-goto="daylife">下一局：双城24h穿越 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- STAGE 02: 双城 24 小时沉浸穿越（布里斯班 vs 墨尔本）         -->
+      <!-- ======================================================== -->
+      <section id="panel-daylife" class="panel" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">ROUND 02 / 07 · A DAY IN BRISBANE VS MELBOURNE</div>
+            <h2>双城 24 小时沉浸穿越 · 你的身体更诚实</h2>
+            <p>
+              排名只存在于简历上的一行字，而城市的气温、通勤的风、周五傍晚的日落和深夜赶 Due 的宵夜，才是你要呼吸整整两到四年的真实日常。连续体验 5 个时刻，选出你更想踏入的画面。
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button id="btn-reset-daylife" type="button" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">重走一遍 24h</button>
+            <span id="status-daylife" class="status-chip">第 02 局：待锁定</span>
+          </div>
+        </div>
+
+        <div class="day-sim-box">
+          <div id="day-timeline" class="timeline-dots"></div>
+          <div id="day-stage-body"></div>
+        </div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">走完从早八通勤到周末逃离的 5 个生活切片，自动揭晓你的城市灵魂基因。</span>
+          <div class="mod-foot-btns">
+            <button id="btn-lock-daylife" type="button" class="btn btn-ink">锁定第 02 局双城体感结果</button>
+            <button type="button" class="btn btn-ghost" data-goto="intuition">下一局：潜意识测谎仪 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- STAGE 03: 潜意识测谎仪（突发拒信惊魂 + 硬币反转 + 快问）   -->
+      <!-- ======================================================== -->
+      <section id="panel-intuition" class="panel" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">ROUND 03 / 07 · SUBCONSCIOUS LIE DETECTOR</div>
+            <h2>潜意识测谎仪 · 拒信惊魂 3 秒 & 硬币后悔药</h2>
+            <p>
+              人最擅长用“理性分析”来掩饰内心的偏爱或恐惧。这里设下三重心理陷阱——尤其是第一项<strong>「突发撤回录取通知惊魂测试」</strong>，专门捕捉你心脏漏跳半拍时的真实本能。
+            </p>
+          </div>
+          <span id="status-intuition" class="status-chip">第 03 局：待锁定</span>
+        </div>
+
+        <div class="sub-grid">
+          <!-- Trap 1: Offer Withdrawal Shock Simulator (鬼点子!) -->
+          <div class="sub-box">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <span class="mini-pill danger">陷阱 01 · 突发拒信惊魂</span>
+                <span id="sub-shock-badge" style="font-size:11.5px;font-weight:700;color:var(--ink-3);">未触发</span>
+              </div>
+              <p style="font-size:12.8px;color:var(--ink-2);margin-bottom:12px;">
+                点击下方按钮，系统将随机模拟收到其中一所大学的<strong>「名额满员紧急撤回 Offer 邮件」</strong>，请捕捉你第一秒的情绪！
+              </p>
+
+              <div id="shock-mail-box" class="shock-mail">
+                <div class="mail-bar">
+                  <span>ADMISSIONS PORTAL ALERT</span>
+                  <span>STATUS: STANDBY</span>
+                </div>
+                <p id="shock-mail-body" style="color:var(--ink-2);line-height:1.6;">
+                  收件箱静悄悄……准备好测试你的心脏承受力了吗？
+                </p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button id="btn-trigger-shock" type="button" class="btn btn-ink" style="width:100%;">
+                ⚡ 模拟收到突发撤回邮件
+              </button>
+              <div id="shock-reactions" style="display:none;flex-direction:column;gap:7px;">
+                <button id="btn-shock-panic" type="button" class="btn btn-uq" style="width:100%;font-size:12.5px;">
+                  💔 心里一沉！完了我其实超想去这所！
+                </button>
+                <button id="btn-shock-relief" type="button" class="btn btn-ghost" style="width:100%;font-size:12.5px;">
+                  😮‍💨 呼…还好另一封还在，瞬间不用纠结了
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trap 2: 0.5s Coin Flip Regret Test -->
+          <div class="sub-box">
+            <div style="width:100%;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="mini-pill uq">陷阱 02 · 硬币后悔药</span>
+                <span id="sub-coin-badge" style="font-size:11.5px;font-weight:700;color:var(--ink-3);">未投掷</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--ink-2);text-align:center;">
+                硬币腾空那 0.5 秒，答案其实已经浮出水面。
+              </p>
+            </div>
+
+            <div class="coin-stage">
+              <div id="coin-3d" class="coin-3d">
+                <div class="coin-side coin-a">
+                  <small style="font-size:10px;opacity:0.8;letter-spacing:0.1em;">HEADS · A</small>
+                  <strong class="uni-a-txt" style="font-size:14px;margin-top:3px;">昆士兰大学 UQ</strong>
+                </div>
+                <div class="coin-side coin-b">
+                  <small style="font-size:10px;opacity:0.8;letter-spacing:0.1em;">TAILS · B</small>
+                  <strong class="uni-b-txt" style="font-size:14px;margin-top:3px;">莫纳什大学 Monash</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button id="btn-flip-coin" type="button" class="btn btn-gold" style="width:100%;">
+                抛出双校命运硬币
+              </button>
+              <div id="coin-react-box" style="display:none;flex-direction:column;gap:6px;">
+                <div id="coin-land-txt" style="font-size:12px;font-weight:700;text-align:center;color:var(--ink);"></div>
+                <button id="btn-coin-keep" type="button" class="btn btn-ink" style="width:100%;font-size:12.5px;">
+                  正合我意！就按硬币说的走
+                </button>
+                <button id="btn-coin-flipback" type="button" class="btn btn-ghost" style="width:100%;font-size:12.5px;">
+                  有点不甘心，我想偷偷重抛一次
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trap 3: Rapid-Fire 3 Gut Questions -->
+          <div class="sub-box">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <span class="mini-pill mon">陷阱 03 · 直觉快问三连</span>
+                <span id="sub-rapid-badge" style="font-size:11.5px;font-weight:700;color:var(--ink-3);">0 / 3</span>
+              </div>
+              <div id="rapid-list" style="display:flex;flex-direction:column;gap:11px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="intuition-banner" style="display:none;margin-top:18px;padding:15px 18px;border-radius:15px;background:var(--paper);border:1px solid var(--hair-strong);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div id="intuition-banner-txt" style="font-size:13.5px;font-weight:700;"></div>
+          <span id="intuition-banner-pill" class="mini-pill"></span>
+        </div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">完成上方任意一项或全部三项潜意识测试，即可锁定第 03 局结果。</span>
+          <div class="mod-foot-btns">
+            <button id="btn-lock-intuition" type="button" class="btn btn-ink">锁定第 03 局潜意识真爱</button>
+            <button type="button" class="btn btn-ghost" data-goto="roast">下一局：劝退毒舌测试 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- STAGE 04: 恶魔代言人 · 劝退毒舌压力测试（鬼点子!）          -->
+      <!-- ======================================================== -->
+      <section id="panel-roast" class="panel" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">ROUND 04 / 07 · DEVIL'S ADVOCATE & PAIN TOLERANCE</div>
+            <h2>恶魔代言人 · 双校“劝退毒舌榜”压力测试</h2>
+            <p>
+              顶级决策心法：<strong>选大学不是选谁滤镜更美，而是选“谁的缺点你更能忍受”</strong>。下面撕掉所有招生宣传册滤镜，请勾选每一条<strong>「让你真正破防、绝对无法忍受」</strong>的槽点——<strong>雷点更少（痛苦耐受度更高）</strong>的一方赢得本局！
+            </p>
+          </div>
+          <span id="status-roast" class="status-chip">第 04 局：待锁定</span>
+        </div>
+
+        <div class="roast-cols">
+          <div class="roast-col a">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h3 style="font-size:16px;font-weight:800;color:var(--uq);">
+                <span class="uni-a-txt">昆士兰大学 UQ</span> · 劝退黑榜
+              </h3>
+              <span id="pain-count-a" class="mini-pill danger">已踩雷 0 / 5 条</span>
+            </div>
+            <p style="font-size:12px;color:var(--ink-3);margin-top:3px;">点击勾选你受不了的真实槽点：</p>
+            <div id="roast-list-a"></div>
+          </div>
+
+          <div class="roast-col b">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h3 style="font-size:16px;font-weight:800;color:var(--mon);">
+                <span class="uni-b-txt">莫纳什大学 Monash</span> · 劝退黑榜
+              </h3>
+              <span id="pain-count-b" class="mini-pill danger">已踩雷 0 / 5 条</span>
+            </div>
+            <p style="font-size:12px;color:var(--ink-3);margin-top:3px;">点击勾选你受不了的真实槽点：</p>
+            <div id="roast-list-b"></div>
+          </div>
+        </div>
+
+        <div id="roast-verdict-bar" style="margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--hair-strong);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <span id="roast-verdict-txt" style="font-size:13.5px;font-weight:700;color:var(--ink);">
+            请勾选上方你无法忍受的缺点，看看哪所大学的短板对你来说只是“小菜一碟”。
+          </span>
+          <button id="btn-clear-roast" type="button" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">清空重选</button>
+        </div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">若两边踩雷数相同，系统将结合第一局核心权重辅助判定你更能容忍哪一边。</span>
+          <div class="mod-foot-btns">
+            <button id="btn-lock-roast" type="button" class="btn btn-ink">锁定第 04 局抗压胜出者</button>
+            <button type="button" class="btn btn-ghost" data-goto="mystic">下一局：南十字星玄学 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- STAGE 05: 南十字星赛博玄学（澳洲校园塔罗 & 六爻铜钱）       -->
+      <!-- ======================================================== -->
+      <section id="panel-mystic" class="panel" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">ROUND 05 / 07 · SOUTHERN CROSS CYBER ORACLE</div>
+            <h2>南十字星赛博玄学 · 校园秘仪塔罗 & 六爻起卦</h2>
+            <p>
+              尽人事之后，不妨听一听南半球星空的浪漫暗号。专属绘制 6 张澳洲双城意象塔罗与《周易》六大游学吉卦，向宇宙索要一个笃定的吉兆。
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="mode-seg" role="tablist">
+              <button id="seg-tarot" type="button" class="on">南十字星塔罗</button>
+              <button id="seg-iching" type="button">三枚铜钱起卦</button>
+            </div>
+            <span id="status-mystic" class="status-chip">第 05 局：待锁定</span>
+          </div>
+        </div>
+
+        <!-- Tarot Sub-mode -->
+        <div id="mystic-tarot-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <p id="tarot-hint" style="font-size:13.5px;font-weight:700;color:var(--ink);">
+              默念两所大学的名字，从下方 6 张星盘牌中凭第一直觉翻开 <strong>3 张</strong>（分别代表：择校缘起 · 四年试炼 · 毕业回响）：
+            </p>
+            <button id="btn-shuffle-tarot" type="button" class="btn btn-ghost" style="padding:7px 14px;font-size:12.5px;">
+              重新洗牌
+            </button>
+          </div>
+
+          <div id="tarot-row" class="tarot-row"></div>
+
+          <div id="tarot-readings" style="display:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px;"></div>
+        </div>
+
+        <!-- I Ching Sub-mode -->
+        <div id="mystic-iching-box" style="display:none;text-align:center;padding:18px 10px;">
+          <div class="iching-coins">
+            <div id="ic-c1" class="ic-coin">乾</div>
+            <div id="ic-c2" class="ic-coin">坤</div>
+            <div id="ic-c3" class="ic-coin">泰</div>
+          </div>
+          <h3 style="font-family:var(--serif);font-size:19px;font-weight:700;">心中默念「北上昆士兰，抑或南赴莫纳什」</h3>
+          <p style="font-size:13px;color:var(--ink-2);margin:6px auto 16px;max-width:48ch;">
+            点击摇动三枚黄铜古钱，依阴阳爻象推演你的南半球游学气场归属。
+          </p>
+          <button id="btn-cast-iching" type="button" class="btn btn-gold">
+            摇动铜钱 · 推演游学卦象
+          </button>
+
+          <div id="iching-card" style="display:none;max-width:560px;margin:20px auto 0;text-align:left;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px solid rgba(185,131,36,0.38);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong id="ic-gua-title" style="font-family:var(--serif);font-size:18px;color:var(--ink);"></strong>
+              <span id="ic-gua-pill" class="mini-pill"></span>
+            </div>
+            <div id="ic-gua-ci" style="font-size:12.5px;font-weight:700;color:var(--gold);margin:6px 0;"></div>
+            <p id="ic-gua-desc" style="font-size:13.5px;color:var(--ink-2);line-height:1.68;"></p>
+          </div>
+        </div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">抽满 3 张塔罗牌或摇出一次六爻卦象后，锁定第 05 局星象指引。</span>
+          <div class="mod-foot-btns">
+            <button id="btn-lock-mystic" type="button" class="btn btn-gold">锁定第 05 局玄学吉兆</button>
+            <button type="button" class="btn btn-ghost" data-goto="random">下一局：混沌破局机 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- STAGE 06: 混沌破局机（命运轮盘 & 点兵点将节拍器）           -->
+      <!-- ======================================================== -->
+      <section id="panel-random" class="panel" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">ROUND 06 / 07 · PURE ENTROPY TIE-BREAKER</div>
+            <h2>混沌破局机 · 双校命运轮盘 & 点兵点将</h2>
+            <p>
+              诺贝尔经济学奖所说的“布里丹之驴效应”告诉我们：当两堆草同样诱人时，犹豫不决本身才是最大的损失。交给纯粹物理随机，看天意把指针停在紫金还是深蓝。
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="mode-seg" role="tablist">
+              <button id="seg-wheel" type="button" class="on">双色命运转盘</button>
+              <button id="seg-chant" type="button">童年点兵点将</button>
+            </div>
+            <span id="status-random" class="status-chip">第 06 局：待锁定</span>
+          </div>
+        </div>
+
+        <!-- Wheel Mode -->
+        <div id="random-wheel-box" class="wheel-grid">
+          <div class="wheel-stage">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);">
+              <span>轮盘扇区密度：</span>
+              <button type="button" data-segs="6" class="preset-chip seg-cnt-btn">6 扇区</button>
+              <button type="button" data-segs="8" class="preset-chip seg-cnt-btn active">8 扇区</button>
+              <button type="button" data-segs="12" class="preset-chip seg-cnt-btn">12 扇区</button>
+            </div>
+
+            <div class="wheel-wrap">
+              <div id="wheel-pin" class="wheel-pin" aria-hidden="true">
+                <svg width="28" height="34" viewBox="0 0 28 34" fill="none">
+                  <path d="M14 33L2.2 8.2C0.6 4.8 3.1 1 6.9 1H21.1C24.9 1 27.4 4.8 25.8 8.2L14 33Z" fill="#B98324" stroke="#FFFFFF" stroke-width="2.2"/>
+                </svg>
+              </div>
+              <canvas id="wheel-canvas" width="310" height="310" style="width:296px;height:296px;border-radius:50%;box-shadow:var(--sh-md);"></canvas>
+            </div>
+
+            <button id="btn-spin-wheel" type="button" class="btn btn-ink" style="padding:11px 28px;">
+              旋转双校命运轮盘
+            </button>
+          </div>
+
+          <div style="border:1px solid var(--hair);border-radius:var(--r-lg);padding:20px;background:var(--paper);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <strong style="font-size:14px;">旋转抽签记录（支持三局两胜）</strong>
+              <button id="btn-clear-spins" type="button" style="font-size:12px;font-weight:700;color:var(--ink-3);">清空记录</button>
+            </div>
+            <div id="spin-log" style="display:flex;flex-direction:column;gap:8px;min-height:145px;font-size:12.8px;color:var(--ink-2);"></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;">
+              <span style="color:var(--uq);"><span class="uni-a-txt">UQ</span>：<span id="spin-tally-a" class="num">0</span> 次</span>
+              <span style="color:var(--mon);"><span class="uni-b-txt">Monash</span>：<span id="spin-tally-b" class="num">0</span> 次</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chant Mode -->
+        <div id="random-chant-box" style="display:none;max-width:640px;margin:0 auto;text-align:center;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="inp-chant" class="txt-inp" type="text" maxlength="26" value="南十字星亮晶晶布村墨村谁最行天灵灵地灵灵就决定是你了" aria-label="点兵点将自定义口诀" />
+            <button id="btn-run-chant" type="button" class="btn btn-gold">开始点兵点将</button>
+          </div>
+
+          <div id="chant-chars" class="chant-char-row"></div>
+
+          <div class="chant-duel">
+            <div id="chant-camp-a" class="chant-camp">
+              <span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--uq);">CAMP A · BRISBANE</span>
+              <div class="uni-a-txt" style="font-size:18px;font-weight:800;color:var(--ink);margin-top:6px;">昆士兰大学 UQ</div>
+            </div>
+            <div id="chant-camp-b" class="chant-camp">
+              <span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--mon);">CAMP B · MELBOURNE</span>
+              <div class="uni-b-txt" style="font-size:18px;font-weight:800;color:var(--ink);margin-top:6px;">莫纳什大学 Monash</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">完成至少一次轮盘旋转或点兵点将后，锁定第 06 局随机胜出者。</span>
+          <div class="mod-foot-btns">
+            <button id="btn-lock-random" type="button" class="btn btn-ink">锁定第 06 局随机天意</button>
+            <button type="button" class="btn btn-ghost" data-goto="abstract">最后一局：2032平行宇宙 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- STAGE 07: 2032 平行宇宙跨时空电报                          -->
+      <!-- ======================================================== -->
+      <section id="panel-abstract" class="panel" role="tabpanel">
+        <div class="mod-head">
+          <div>
+            <div class="mod-kicker">ROUND 07 / 07 · 2032 PARALLEL UNIVERSE TELEGRAPH</div>
+            <h2>2032 平行宇宙 · 跨时空脑洞情景实验室</h2>
+            <p>
+              最后一局，我们彻底抛开 GPA 和学费单，穿越到 2032 布里斯班奥运会开幕夜、澳洲校园末日堡垒与 35 岁的加密电报，看看哪个平行宇宙里的自己更让你怦然心动。
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button id="btn-restart-parallel" type="button" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">重新穿越</button>
+            <span id="status-abstract" class="status-chip">第 07 局：待锁定</span>
+          </div>
+        </div>
+
+        <div id="parallel-shell" class="quiz-shell"></div>
+
+        <div class="mod-foot">
+          <span class="mod-foot-hint">答完 5 道跨时空脑洞题并锁定后，即可揭晓《南半球双校终极录取决断书》！</span>
+          <div class="mod-foot-btns">
+            <button id="btn-lock-abstract" type="button" class="btn btn-uq">锁定第 07 局平行宇宙共鸣</button>
+            <button id="btn-finish-all" type="button" class="btn btn-gold">揭晓终极录取决断书 ✨</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-foot">
+      <div>昆士兰大学 (UQ · QS 2027 #=40) × 莫纳什大学 (Monash · QS 2027 #31) · 南半球双校终极抉择实验室</div>
+      <div>愿你既有精算现实的罗盘，也有飞跃赤道奔赴山海的洒脱 · 进度已自动保存在本地浏览器</div>
+    </footer>
+  </div>
+
+  <!-- ================= FINAL VERDICT MODAL + BOARDING PASS ================= -->
+  <div id="verdict-modal" class="modal-mask" role="dialog" aria-modal="true" aria-labelledby="verdict-winner-title">
+    <canvas id="confetti-canvas" class="confetti-layer"></canvas>
+    <div class="verdict-sheet">
+      <div class="verdict-head">
+        <span class="offer-seal">FINAL COE VERDICT · 南半球录取决断书</span>
+        <button id="btn-close-modal" type="button" class="close-x" aria-label="关闭弹窗">✕</button>
+      </div>
+
+      <div class="verdict-hero">
+        <div class="verdict-kicker">SEVEN-ROUND COMPREHENSIVE CHAMPION</div>
+        <h2 id="verdict-winner-title" class="verdict-winner win-a">昆士兰大学 UQ</h2>
+        <p id="verdict-score-line" style="font-size:13.8px;font-weight:700;color:var(--ink-2);"></p>
+      </div>
+
+      <!-- 7-Round Breakdown -->
+      <div id="verdict-rounds" class="verdict-rounds"></div>
+
+      <!-- Smart Triangulation Insight (Rational vs Subconscious vs Pain Tolerance) -->
+      <div class="insight-card">
+        <strong>🧭 理性 × 潜意识 × 痛苦耐受度 · 三角交叉诊断</strong>
+        <div id="verdict-insight-body"></div>
+      </div>
+
+      <!-- Downloadable Boarding Pass Canvas Preview -->
+      <div style="margin-top:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:800;color:var(--ink-2);">✈️ 专属南半球录取纪念登机牌（可高清保存分享）</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--ink-3);">FLIGHT QF-2027 · BNE / MEL</span>
+        </div>
+        <div class="boarding-preview">
+          <canvas id="boarding-canvas" width="1080" height="440"></canvas>
+        </div>
+      </div>
+
+      <div class="verdict-actions">
+        <button id="btn-download-pass" type="button" class="btn btn-gold">
+          下载专属录取登机牌 PNG
+        </button>
+        <button id="btn-copy-verdict" type="button" class="btn btn-ink">
+          一键复制完整诊断报告
+        </button>
+        <button id="btn-keep-tuning" type="button" class="btn btn-ghost">
+          返回继续微调
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
